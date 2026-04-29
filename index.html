@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voz a Voz</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">Traduccion por voz en tiempo real</p>
+        <h1>Voz a Voz</h1>
+        <p class="subtitle">
+          Escucha, traduce, reproduce y guarda cada intercambio sin cortar el flujo.
+        </p>
+      </section>
+
+      <section class="panel controls-panel">
+        <div class="controls-row">
+          <label>
+            <span>Idioma origen</span>
+            <select id="sourceLanguage"></select>
+          </label>
+
+          <label>
+            <span>Idioma destino</span>
+            <select id="targetLanguage"></select>
+          </label>
+        </div>
+
+        <div class="controls-row">
+          <button id="startButton" class="primary">Iniciar escucha</button>
+          <button id="swapButton" class="ghost">Invertir idiomas</button>
+          <button id="replayButton" class="ghost" disabled>Reproducir otra vez</button>
+        </div>
+
+        <div class="status-strip">
+          <span id="statusBadge" class="badge idle">Listo</span>
+          <span id="savingBadge" class="badge muted">Sin guardar</span>
+        </div>
+      </section>
+
+      <section class="panel transcript-panel">
+        <article>
+          <p class="section-label">Texto original</p>
+          <div id="originalText" class="text-box">
+            Esperando voz...
+          </div>
+        </article>
+
+        <article>
+          <p class="section-label">Texto traducido</p>
+          <div id="translatedText" class="text-box">
+            La traduccion aparecera aqui.
+          </div>
+        </article>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="history-header">
+          <p class="section-label">Historial local</p>
+          <button id="clearButton" class="ghost small">Limpiar</button>
+        </div>
+        <ul id="historyList" class="history-list"></ul>
+      </section>
+    </main>
+
+    <script src="./node_modules/@supabase/supabase-js/dist/umd/supabase.js"></script>
+    <script src="./config.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
